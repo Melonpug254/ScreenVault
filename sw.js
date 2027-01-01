@@ -1,6 +1,6 @@
 // ScreenVault service worker: keeps the app itself available offline.
 // Show data, posters and your saved data always come from the network.
-const CACHE = 'screenvault-v11';
+const CACHE = 'screenvault-v12';
 const SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

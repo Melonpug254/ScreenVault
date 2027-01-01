@@ -104,6 +104,9 @@
     lines: '<svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 3h16M2 8h16M2 13h11"/></svg>',
     redo: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>',
     heart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>',
+    back: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+    dice: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><g fill="currentColor" stroke="none"><circle cx="9" cy="9" r="1.4"/><circle cx="15" cy="15" r="1.4"/><circle cx="15" cy="9" r="1.4"/><circle cx="9" cy="15" r="1.4"/></g></svg>',
+    glove: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 3h6.2A4.3 4.3 0 0 1 18 7.3v2.2a3 3 0 0 1 1.8 2.8v1.4c0 3.6-2.6 6.3-6.2 6.3H10A4.5 4.5 0 0 1 5.5 15.5V5A2 2 0 0 1 7.5 3zm-.3 17.3h8.6v.8a1.9 1.9 0 0 1-1.9 1.9H9.1a1.9 1.9 0 0 1-1.9-1.9z"/></svg>',
     x: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
     cam: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
     person: '<svg viewBox="0 0 108 108" width="100%" height="100%"><circle cx="54" cy="42" r="21" fill="currentColor"/><path d="M14 104c4-23 21-36 40-36s36 13 40 36z" fill="currentColor"/></svg>',
@@ -427,11 +430,33 @@
     all: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
     tv: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="m8 3 4 4 4-4"/></svg>',
     movie: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="m3.5 9 2-5 15 0-2 5M9 4 7.5 9M15 4l-1.5 5"/></svg>',
-    anime: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2 6.2 6.5.3-5.1 4 1.8 6.3L12 15.6l-5.2 3.7 1.8-6.3-5.1-4 6.5-.3z"/></svg>'
+    anime: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M10.5 13.7C14.9 10.5 19 6.5 22.7 1.4c.3.4.3.9.1 1.3C19.9 7.6 16 11.6 11.7 14.9z"/><rect x="8" y="13.8" width="5" height="1.7" rx=".85" transform="rotate(45 10.5 14.65)"/><path d="M9.6 15.9 3.2 22.3" stroke="currentColor" stroke-width="2.3" stroke-dasharray="1.5 .55"/><circle cx="3" cy="22.5" r="1.05"/></svg>'
   };
   // the little circle clicker that lives in a card's top right corner
-  const clicker = (attr, cur, opts) => `<div class="clk" role="group" aria-label="Choose type">${opts.map(k => `<button class="k-${k}${cur === k ? ' on' : ''}" data-${attr}="${k}" aria-pressed="${cur === k}" aria-label="${TLBL[k]}">${TICON[k]}<span>${TLBL[k]}</span></button>`).join('')}</div>`;
-  const typeSwitch = (attr, cur, cls = '') => `<div class="tsw ${cls}" role="group" aria-label="Type">${TYPES.map(([k, l]) => `<button class="k-${k}" data-${attr}="${k}" aria-pressed="${cur === k}">${l}</button>`).join('')}</div>`;
+  const clicker = (attr, cur, opts) => `<div class="clk" role="group" aria-label="Choose type" style="--i:${Math.max(0, opts.indexOf(cur))}"><span class="knob" data-k="${cur}" aria-hidden="true"></span>${opts.map(k => `<button class="k-${k}${cur === k ? ' on' : ''}" data-${attr}="${k}" aria-pressed="${cur === k}" aria-label="${TLBL[k]}" title="${TLBL[k]}">${TICON[k]}</button>`).join('')}</div>`;
+  // separate bubbles with an indicator that slides between them
+  const typeSwitch = (attr, cur, cls = '') => `<div class="tsw bub ${cls}" role="group" aria-label="Type"><span class="ind" data-k="${cur}" aria-hidden="true"></span>${TYPES.map(([k, l]) => `<button class="k-${k}" data-${attr}="${k}" aria-pressed="${cur === k}"><i>${TICON[k]}</i><span>${l}</span></button>`).join('')}</div>`;
+  function placeInd(sw, anim) {
+    const ind = sw && sw.querySelector('.ind'), b = sw && sw.querySelector('[aria-pressed=true]'); if (!ind || !b) return;
+    if (!anim || reduceMotion()) ind.style.transition = 'none';
+    ind.style.width = b.offsetWidth + 'px'; ind.style.transform = `translateX(${b.offsetLeft}px)`; ind.dataset.k = b.className.match(/k-(\w+)/)[1];
+    if (!anim || reduceMotion()) { void ind.offsetWidth; ind.style.transition = ''; }
+  }
+  const placeAll = () => document.querySelectorAll('.tsw.bub').forEach(sw => placeInd(sw, false));
+  addEventListener('resize', () => { cancelAnimationFrame(placeAll.r); placeAll.r = requestAnimationFrame(placeAll); });
+  // press a bubble: slide the indicator, pop the icon, return which way we moved
+  function pressType(sw, b) {
+    const btns = [...sw.querySelectorAll('button')], from = btns.findIndex(x => x.getAttribute('aria-pressed') === 'true'), to = btns.indexOf(b);
+    btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    b.classList.remove('popi'); void b.offsetWidth; b.classList.add('popi');
+    placeInd(sw, true);
+    return to >= from ? 1 : -1;
+  }
+  // content slides in from the side you moved toward
+  function swapMain(dir) {
+    const m = $('#main'); if (reduceMotion()) return;
+    m.classList.remove('enter', 'swl', 'swr'); void m.offsetWidth; m.classList.add(dir > 0 ? 'swr' : 'swl');
+  }
 
   // ---------- views ----------
   function setView(v) {
@@ -452,28 +477,43 @@
   function renderTop() {
     const t = $('#top');
     if (S.view === 'home') {
-      t.innerHTML = `<div class="trow hometop"><div class="brand big">${logoSvg(50)}<b>Screen<span>Vault</span></b></div><button class="ibtn cgear" id="gear" aria-label="Settings">${ICON.gear}</button></div>`;
+      const st = h2h(), played = st.day === dayKey() && st.pick, streak = st.last === dayKey() || st.last === dayKey(new Date(Date.now() - 864e5)) ? (st.streak || 0) : 0;
+      t.innerHTML = `<div class="hbar"><div class="brand big lock">${logoSvg(58)}<b>Screen<span>Vault</span></b></div>
+        <div class="hact"><button class="hchip${played ? '' : ' live'}" id="hFight" aria-label="${played ? `Daily matchup done, ${streak} day streak` : 'Today\'s matchup is ready'}">${ICON.glove}<b>${played ? streak : 'Fight'}</b>${played ? '' : '<i class="ping" aria-hidden="true"></i>'}</button>
+        <button class="ibtn hb" id="hPick" aria-label="Pick something from my watchlist">${ICON.dice}</button>
+        <button class="ibtn hb" id="gear" aria-label="Settings">${ICON.gear}</button></div></div>${typeSwitch('htype', S.htype, 'intop')}`;
+      $('#hFight').onclick = () => { S.tab = 'lists'; setView('saved'); };
+      $('#hPick').onclick = () => { if (!S.watch.length) return toast('Add a few things to your watchlist first'); S.tab = 'watchlist'; setView('saved'); setTimeout(() => { const b = $('[data-shuffle]'); if (b) pickForMe(b); }, 380); };
+      t.querySelectorAll('[data-htype]').forEach(b => b.onclick = () => {
+        if (S.htype === b.dataset.htype) return;
+        const dir = pressType($('.tsw', t), b);
+        S.htype = b.dataset.htype; store.set('htype', S.htype); renderMain(); $('#main').scrollTop = 0; swapMain(dir);
+      });
     } else if (S.view === 'add') {
       const ph = { all: 'Shows, movies or anime', tv: 'What show are you looking for?', movie: 'What movie are you looking for?', anime: 'What anime are you looking for?' }[S.stype];
       t.innerHTML = `<div class="trow"><h1>Add anything</h1></div><div class="sbox">${ICON.search}<input id="q" type="search" placeholder="${ph}" autocomplete="off" aria-label="Search" enterkeyhint="search"></div>${typeSwitch('stype', S.stype, 'intop')}`;
       const i = $('#q'); i.value = S.q; i.addEventListener('input', onSearch);
       t.querySelectorAll('[data-stype]').forEach(b => b.onclick = () => {
+        if (S.stype === b.dataset.stype) return;
+        const dir = pressType($('.tsw', t), b);
         S.stype = b.dataset.stype; store.set('stype', S.stype); S.results = null;
-        renderTop(); renderMain(true); if (S.q.trim().length >= 2) $('#q').dispatchEvent(new Event('input'));
+        $('#q').placeholder = { all: 'Shows, movies or anime', tv: 'What show are you looking for?', movie: 'What movie are you looking for?', anime: 'What anime are you looking for?' }[S.stype];
+        renderMain(); swapMain(dir); if (S.q.trim().length >= 2) $('#q').dispatchEvent(new Event('input'));
       });
     } else {
       const idx = TABS.findIndex(([k]) => k === S.tab);
-      t.innerHTML = `<div class="seg" role="tablist" aria-label="Saved sections" style="--n:${TABS.length}"><span class="pill" id="pill" style="transform:translateX(${idx * 100}%)"></span>${TABS.map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${l}</button>`).join('')}</div>${typeSwitch('type', S.type, 'intop under')}`;
+      t.innerHTML = `<div class="seg" role="tablist" aria-label="Saved sections" style="--n:${TABS.length}"><span class="pill" id="pill" style="transform:translateX(${idx * 100}%)"></span>${TABS.map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${l}</button>`).join('')}</div>${typeSwitch('type', S.type, 'intop')}`;
       const sw = $('.tsw', t); if (sw) sw.hidden = S.tab === 'profile';
       t.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => selectTab(b.dataset.tab));
       t.querySelectorAll('[data-type]').forEach(b => b.onclick = () => {
         if (S.type === b.dataset.type) return;
+        const dir = pressType($('.tsw', t), b);
         S.type = b.dataset.type; store.set('type', S.type);
-        t.querySelectorAll('[data-type]').forEach(x => x.setAttribute('aria-pressed', x === b));
-        renderMain(true); $('#main').scrollTop = 0;
+        renderMain(); $('#main').scrollTop = 0; swapMain(dir);
       });
     }
     const g = $('#gear'); if (g) g.onclick = openSettings;
+    requestAnimationFrame(placeAll);
   }
   function selectTab(k) {
     if (k === S.tab) return;
@@ -481,7 +521,7 @@
     const idx = TABS.findIndex(([x]) => x === k);
     $('#pill').style.transform = `translateX(${idx * 100}%)`;
     document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === k));
-    const sw = $('#top .tsw'); if (sw) sw.hidden = k === 'profile';
+    const sw = $('#top .tsw'); if (sw) { sw.hidden = k === 'profile'; if (!sw.hidden) requestAnimationFrame(() => placeInd(sw, false)); }
     renderMain(true); $('#main').scrollTop = 0;
   }
 
@@ -570,7 +610,7 @@
         + (anLoading ? skRows(['Trending anime']) : rowHtml('Trending anime', S.an.trend, '#ff6fae', 'allan'));
     }
     const off = (t === 'tv' || t === 'all') ? (S.offline || S.popErr) : t === 'movie' ? (S.mv && S.mv.err) : (S.an && S.an.err);
-    return `${typeSwitch('htype', t, 'home')}${off ? `<div class="banner warn">Can't reach the ${t === 'anime' ? 'anime' : t === 'movie' ? 'movie' : 'show'} database, so posters and info won't load. If you opened this inside the Claude app, open it in Safari or Chrome instead, or from the GitHub link once it's up.</div>` : ''}
+    return `${off ? `<div class="banner warn">Can't reach the ${t === 'anime' ? 'anime' : t === 'movie' ? 'movie' : 'show'} database, so posters and info won't load. If you opened this inside the Claude app, open it in Safari or Chrome instead, or from the GitHub link once it's up.</div>` : ''}
       ${hero}${air}${t10}${rows}
       <p class="credit">${useSimkl() ? 'Movie info and movie trending from <a href="https://simkl.com" target="_blank" rel="noopener">Simkl</a>. TV trending rows from TMDB.' : 'Movies and trending rows from TMDB.'} This product uses the TMDB API but is not endorsed or certified by TMDB. Show info from <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a> (CC BY-SA). Anime info from <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>.</p>`;
   }
@@ -647,25 +687,46 @@
     for (const e of RD) { if (seen.has(e.show_key)) continue; seen.add(e.show_key); if (e.rating) { counts[Math.round(Number(e.rating) * 2) - 1]++; sum += Number(e.rating); } }
     const total = counts.reduce((a, b) => a + b, 0), max = Math.max(1, ...counts);
     const mode = total ? (counts.indexOf(Math.max(...counts)) + 1) / 2 : 0;
+    const avg = total ? sum / total : 0;
+    const persona = avg >= 4.2 ? ['easy', 'Easy to please'] : avg >= 3.4 ? ['fair', 'Fair judge'] : ['tough', 'Tough critic'];
     const logged = S.diary.length, favs = S.favs.length, wl = S.watch.length;
     return `<div class="phero"><button class="avatar press" id="avBtn" aria-label="Change profile picture"><span class="in">${av ? `<img src="${esc(av)}" alt="">` : ICON.person}</span><span class="cam">${ICON.cam}</span></button>
         <div class="pname"></div>${av ? '' : '<div class="phint">Tap the photo to add your picture</div>'}
         <div class="pcounts"><span><b>${logged}</b>Logs</span><span><b>${favs}</b>Favorites</span><span><b>${wl}</b>Watchlist</span></div></div>
-      <section class="card pcard">
-        <div class="chead"><div><h2>Hall of Fame</h2><p class="csub">Your top 5 ${NOUNP[pv.top]} of all time</p></div>${clicker('ptop', pv.top, ['tv', 'movie', 'anime'])}</div>
-        <div class="podium">${podium}</div>
-        <p class="hnote pfoot">${filled === 5 ? 'Tap any spot to swap it out.' : `${5 - filled} spot${5 - filled === 1 ? '' : 's'} open. Tap a + to pick one.`}</p>
+      <section class="card pcard hof" id="cHof">
+        <div class="kbeams" aria-hidden="true"></div>
+        <div class="khead"><div class="ktitle"><span class="kmark">${ICON.crown}</span><div><h2 class="foil">Hall of Fame</h2><p class="ksub">All-time top 5 · <em class="swp">${TLBL[pv.top]}</em></p></div></div>${clicker('ptop', pv.top, ['tv', 'movie', 'anime'])}</div>
+        <div class="kbody"><div class="podium">${podium}</div>
+        <p class="hnote pfoot">${filled === 5 ? 'Tap any spot to swap it out.' : `${5 - filled} spot${5 - filled === 1 ? '' : 's'} open. Tap a + to pick one.`}</p></div>
       </section>
-      <section class="card pcard">
-        <div class="chead"><div><h2>Your ratings</h2><p class="csub">${total ? `${total} ${NOUNP[pv.rate] === 'everything' ? 'titles' : NOUNP[pv.rate]} rated · average <b class="gold">${(sum / total).toFixed(1)} ★</b>` : `How you score ${NOUNP[pv.rate]}`}</p></div>${clicker('prate', pv.rate, ['all', 'tv', 'movie', 'anime'])}</div>
-        <div class="hist"><span class="s" aria-hidden="true">★</span><div class="bars" role="img" aria-label="Ratings spread">${counts.map((c, i) => `<span tabindex="-1" class="${c && c === max ? 'top' : ''}" style="height:${c ? Math.max(5, c / max * 100) : 0}%" data-n="${c} × ${starStr((i + 1) / 2)}"></span>`).join('')}</div><span class="s" aria-hidden="true">★★★★★</span></div>
-        <p class="hnote pfoot">${total ? `You give <b>${starStr(mode)}</b> more than anything else. Based on your latest rating for each title.` : `Rate ${NOUNP[pv.rate]} in your diary and your spread shows up here.`}</p>
+      <section class="card pcard rdna" id="cRate">
+        <div class="khead"><div class="ktitle"><span class="kmark st">${'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.7 5.7 6.2.8-4.6 4.3 1.2 6.2L12 16.8l-5.5 3 1.2-6.2L3.1 9.3l6.2-.8z"/></svg>'}</span><div><h2>Rating DNA</h2><p class="ksub"><em class="swp">${pv.rate === 'all' ? 'Everything you rate' : `Your ${pv.rate === 'tv' ? 'TV' : pv.rate} scores`}</em></p></div></div>${clicker('prate', pv.rate, ['all', 'tv', 'movie', 'anime'])}</div>
+        <div class="kbody">${total ? `<div class="rbig"><b>${avg.toFixed(1)}</b><div><span class="stars">${starStr(Math.round(avg * 2) / 2)}</span><span class="persona p-${persona[0]}">${persona[1]}</span><small>${total} ${NOUNP[pv.rate] === 'everything' ? 'titles' : NOUNP[pv.rate]} rated</small></div></div>` : ''}
+          <div class="rbars" role="img" aria-label="Ratings spread">${counts.map((c, i) => `<span class="${c && c === max ? 'top' : ''}${c ? '' : ' z'}" style="--h:${c ? Math.max(6, c / max * 100) : 0}%;--n:${i}" title="${c} × ${starStr((i + 1) / 2)}"><i${c && c === max ? ` data-c="${c}"` : ''}></i><small>${i % 2 ? (i + 1) / 2 : ''}</small></span>`).join('')}</div>
+          <p class="hnote pfoot">${total ? `Your go-to score is <b>${starStr(mode)}</b>. Based on your latest rating for each title.` : `Rate ${NOUNP[pv.rate]} in your diary and your rating DNA shows up here.`}</p></div>
       </section>${statsHtml(S.diary.filter(ofType(pv.stats)), pv.stats)}<div style="height:12px"></div>`;
   }
 
+  // a card's clicker moved: slide the knob, then swap just that card's body
+  function swapCard(btn, k) {
+    const clk = btn.closest('.clk'), btns = [...clk.querySelectorAll('button')], i = btns.indexOf(btn);
+    const dir = i >= +(clk.style.getPropertyValue('--i') || 0) ? 1 : -1;
+    clk.style.setProperty('--i', i); $('.knob', clk).dataset.k = btn.className.match(/k-(\w+)/)[1];
+    btns.forEach(x => { x.classList.toggle('on', x === btn); x.setAttribute('aria-pressed', x === btn); });
+    const id = { top: 'cHof', rate: 'cRate', stats: 'cStats' }[k], card = $('#' + id);
+    const tmp = document.createElement('div'); tmp.innerHTML = profileHtml();
+    const nw = $('#' + id, tmp); if (!card || !nw) return renderMain();
+    const os = $('.ksub', card), ns = $('.ksub', nw); if (os && ns) { os.innerHTML = ns.innerHTML; os.classList.remove('flip'); void os.offsetWidth; os.classList.add('flip'); }
+    const ob = $('.kbody', card), nb = $('.kbody', nw);
+    if (!ob || !nb) return;
+    if (reduceMotion()) { ob.replaceWith(nb); return; }
+    const h = ob.offsetHeight; card.style.minHeight = card.offsetHeight + 'px';
+    ob.classList.add(dir > 0 ? 'outl' : 'outr');
+    setTimeout(() => { nb.classList.add('swapin', dir > 0 ? 'inr' : 'inl'); ob.replaceWith(nb); card.style.minHeight = ''; }, 150);
+  }
   function statsHtml(D, t) {
-    const head = `<div class="shead"><div><span class="seyebrow">${ICON.clock}Watch report</span><h2>Your stats</h2><p class="csub">${t === 'all' ? 'Everything you have logged' : 'Just your ' + NOUNP[t]}</p></div>${clicker('pstats', t, ['all', 'tv', 'movie', 'anime'])}</div>`;
-    if (!D.length) return `<section class="card statcard">${head}<p class="hnote">Log some ${NOUNP[t]} and your stats fill in here.</p></section>`;
+    const head = `<div class="khead"><div class="ktitle"><span class="kmark bl">${ICON.clock}</span><div><h2>Watch report</h2><p class="ksub"><em class="swp">${t === 'all' ? 'Everything logged' : 'Your ' + NOUNP[t]}</em></p></div></div>${clicker('pstats', t, ['all', 'tv', 'movie', 'anime'])}</div>`;
+    if (!D.length) return `<section class="card statcard" id="cStats">${head}<div class="kbody"><p class="hnote">Log some ${NOUNP[t]} and your stats fill in here.</p></div></section>`;
     const shows = new Map(); for (const e of D) if (!shows.has(e.show_key)) shows.set(e.show_key, e);
     const rated = [...shows.values()].filter(e => e.rating);
     const avg = rated.length ? (rated.reduce((a, e) => a + Number(e.rating), 0) / rated.length).toFixed(1) : '–';
@@ -681,7 +742,7 @@
     const by = t === 'all' ? ['tv', 'movie', 'anime'].map(k => [k, [...shows.values()].filter(e => typeOf(e.show) === k).length]) : [];
     const lbl = noun(t, 2);
     const tile = (cls, icon, val, label) => `<div class="stat ${cls}"><i>${icon}</i><b>${val}</b><span>${label}</span></div>`;
-    return `<section class="card statcard">${head}
+    return `<section class="card statcard" id="cStats">${head}<div class="kbody">
       <div class="statgrid">
         ${tile('c1', ICON.clock, hrs, 'Hours watched')}
         ${tile('c2', TICON.movie, shows.size, lbl[0].toUpperCase() + lbl.slice(1) + ' logged')}
@@ -693,7 +754,7 @@
       <p class="sublbl">Last 12 months${mmax ? ` <span class="muted">· busiest in ${esc(monthName(best.ym).split(' ')[0])}</span>` : ''}</p>
       <div class="months" role="img" aria-label="Logs per month">${months.map(m => `<span class="${m.n && m.n === mmax ? 'top' : ''}" style="height:${m.n ? Math.max(6, m.n / mmax * 100) : 0}%" title="${m.n} in ${esc(monthName(m.ym))}"></span>`).join('')}</div>
       <div class="mlbl" aria-hidden="true">${months.map(m => `<span>${m.l}</span>`).join('')}</div>
-      <p class="hnote">Hours are estimated from the full runtime of everything you logged.</p>
+      <p class="hnote">Hours are estimated from the full runtime of everything you logged.</p></div>
     </section>`;
   }
 
@@ -926,23 +987,28 @@
     return { ranks: { ...(S.profile.ranks || {}), [t]: l.map(slim) }, pos: l.findIndex(x => x.key === win.key) + 1, n: l.length, ...(extra || {}) };
   }
   function duelCard(d, extraRound) {
-    const st = h2h(), streak = st.streak || 0;
-    const side = (s, i) => {
-      reg.set(s.key, s);
-      const won = d.pick === s.key, lost = d.pick && !won;
-      return `<button class="dpick${won ? ' won' : ''}${lost ? ' lost' : ''}" data-duel="${i}" ${d.pick ? 'disabled' : ''} aria-label="${esc(s.name)}">
-        ${won ? `<span class="crown">${ICON.crown}</span>` : ''}${posterHtml(s, true)}<b>${esc(s.name)}</b><small>${esc(s.year || '')}</small></button>`;
-    };
-    const bg = safeImg(d.pair[0].posterLg || d.pair[0].poster), bg2 = safeImg(d.pair[1].posterLg || d.pair[1].poster);
+    const st = h2h(), streak = st.streak || 0, fights = st.played || 0;
     const winner = d.pick ? d.pair.find(x => x.key === d.pick) : null, rk = winner ? rankOf(winner) : null;
-    return `<div class="duel t-${d.t}">
-      <div class="dbg" aria-hidden="true">${bg ? `<img src="${esc(bg)}" alt="">` : ''}${bg2 ? `<img src="${esc(bg2)}" alt="">` : ''}</div>
-      <div class="dtop"><span class="dtag">${extraRound ? 'Bonus round' : 'Today'} · ${TLBL[d.t]}</span>${streak ? `<span class="streak">${ICON.flame}${streak} day streak</span>` : ''}</div>
-      <p class="dq">${d.pick ? 'Locked in' : 'Which one is better?'}</p>
-      <div class="dvs">${side(d.pair[0], 0)}<span class="vsb big" aria-hidden="true">VS</span>${side(d.pair[1], 1)}</div>
-      ${d.pick ? `<p class="dres">${esc(winner.name)} is now <b>#${rk ? rk.i + 1 : '?'}</b> of your ${rk ? rk.n : ''} ${noun(d.t, 2)}.</p>
-        <div class="dbtns"><button class="btn sm" id="duelMore">${ICON.vs}Bonus round</button><button class="btn sm" data-ranked="${d.t}">See ranking</button></div>`
-        : `<p class="dhint">Every pick moves your ranking. Come back tomorrow for a new one.</p>`}
+    const fighter = (s, i) => {
+      reg.set(s.key, s);
+      const won = d.pick === s.key, lost = d.pick && !won, corner = i ? 'blue' : 'red';
+      return `<button class="fighter ${corner}${won ? ' won' : ''}${lost ? ' ko' : ''}" data-duel="${i}" ${d.pick ? 'disabled' : ''} aria-label="${esc((i ? 'Blue' : 'Red') + ' corner: ' + s.name)}">
+        <span class="corner">${i ? 'Blue' : 'Red'} corner</span>
+        <span class="fpost">${posterHtml(s, true)}${won ? `<span class="belt">${ICON.crown}Winner</span>` : ''}${lost ? '<span class="kostamp">K.O.</span>' : ''}</span>
+        <b>${esc(s.name)}</b></button>`;
+    };
+    const tape = (label, f) => `<div class="trw"><span>${f(d.pair[0])}</span><em>${label}</em><span>${f(d.pair[1])}</span></div>`;
+    const rkTxt = s => { const r = rankOf(s); return r ? '#' + (r.i + 1) : 'New'; };
+    const rtTxt = s => { const r = myRating(s.key); return r ? '★ ' + r : '–'; };
+    return `<div class="ring t-${d.t}${d.pick ? ' done' : ''}">
+      <div class="ropes" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="rtop"><span class="bout">${extraRound ? 'Bonus bout' : 'Main event'} · ${TLBL[d.t]}</span><span class="rec">${streak ? `${ICON.flame}${streak}-day streak` : fights ? `${fights} fights` : 'First fight'}</span></div>
+      <p class="dq">${d.pick ? `${esc(winner.name)} wins` : 'Who takes it?'}</p>
+      <div class="bout2">${fighter(d.pair[0], 0)}<span class="vsb2" aria-hidden="true"><b>VS</b></span>${fighter(d.pair[1], 1)}</div>
+      <div class="tape" aria-label="Tale of the tape">${tape('Your score', rtTxt)}${tape('Rank', rkTxt)}${tape('Year', x => esc(x.year || '–'))}</div>
+      ${d.pick ? `<p class="dres">Now <b>#${rk ? rk.i + 1 : '?'}</b> of your ${rk ? rk.n : ''} ${noun(d.t, 2)}.</p>
+        <div class="dbtns"><button class="btn sm red" id="duelMore">${ICON.glove}Another bout</button><button class="btn sm" data-ranked="${d.t}">See ranking</button></div>`
+        : `<p class="dhint">Tap the winner. It climbs your ranking. New fight every day.</p>`}
     </div>`;
   }
   // community showdown: two popular titles. Votes are saved now and tallied once multiplayer is live.
@@ -956,13 +1022,14 @@
   function commCard() {
     const c = commPair(); if (!c) return '';
     const vote = (h2h().comm || {}), picked = vote.day === dayKey() ? vote.pick : null;
-    return `<div class="comm">
-      <div class="dtop"><span class="dtag">${ICON.users}Community showdown · ${TLBL[c.t]}</span><span class="soon">Multiplayer soon</span></div>
-      <div class="cvs">${c.pair.map((s, i) => { reg.set(s.key, s); return `<button class="cpick${picked === s.key ? ' won' : ''}${picked && picked !== s.key ? ' lost' : ''}" data-comm="${i}" ${picked ? 'disabled' : ''}>${posterHtml(s)}<b>${esc(s.name)}</b></button>`; }).join('<span class="vsb" aria-hidden="true">VS</span>')}</div>
+    return `<div class="crowd">
+      <div class="crh"><span class="bout">${ICON.users}Crowd bout · ${TLBL[c.t]}</span><span class="soon">Multiplayer soon</span></div>
+      <div class="cvs">${c.pair.map((s, i) => { reg.set(s.key, s); return `<button class="cpick ${i ? 'blue' : 'red'}${picked === s.key ? ' won' : ''}${picked && picked !== s.key ? ' lost' : ''}" data-comm="${i}" ${picked ? 'disabled' : ''}>${posterHtml(s)}<b>${esc(s.name)}</b></button>`; }).join('<span class="vsmini" aria-hidden="true">VS</span>')}</div>
       <p class="dhint">${picked ? 'Vote saved. Everyone\'s results show up here once ScreenVault opens to the community.' : 'Two of this week\'s most popular. Cast your vote.'}</p>
     </div>`;
   }
-  const shd = (icon, title, sub, action = '') => `<div class="shd"><span class="shi">${icon}</span><div class="sht"><h2>${title}</h2><p>${sub}</p></div>${action}</div>`;
+  const shd = (title, sub, action = '') => `<header class="lhd"><div><h2>${title}</h2><p>${sub}</p></div>${action}</header>`;
+  const hueOf = str => hashStr(String(str)) % 360;
 
   // ---------- saved tier lists ----------
   function tierLists() {
@@ -975,39 +1042,42 @@
   const tlCount = l => TIERS.reduce((a, k) => a + ((l.tiers || {})[k] || []).filter(Boolean).length, 0);
   function tierCard(l) {
     const tl = l.tiers || {};
-    return `<button class="tgcard" data-tiers="${esc(l.id)}">
-      <div class="tgrows">${TIERS.map(k => { const it = (tl[k] || []).filter(Boolean); return `<div class="tgrow"><span class="tl t${k}">${k}</span><span class="tmp">${it.slice(0, 5).map(miniImg).join('')}${it.length > 5 ? `<em>+${it.length - 5}</em>` : ''}</span></div>`; }).join('')}</div>
-      <div class="tgname"><b>${esc(l.name)}</b><small>${l.type === 'mix' ? 'Mixed' : TLBL[l.type]} · ${tlCount(l)} placed</small></div></button>`;
+    return `<button class="board press" data-tiers="${esc(l.id)}">
+      <div class="bhead"><b>${esc(l.name)}</b><span class="tb t-${l.type === 'mix' ? 'all' : l.type}">${l.type === 'mix' ? 'Mix' : TLBL[l.type]}</span></div>
+      <div class="brows">${TIERS.map(k => { const it = (tl[k] || []).filter(Boolean); return `<div class="brow"><span class="bl t${k}">${k}</span><span class="bitems">${it.slice(0, 6).map(miniImg).join('')}${it.length > 6 ? `<em>+${it.length - 6}</em>` : ''}</span></div>`; }).join('')}</div>
+      <small class="bfoot">${tlCount(l)} placed</small></button>`;
   }
 
   function listsHtml() {
     const types = S.type === 'all' ? ['tv', 'movie', 'anime'] : [S.type];
     const d = S.duelExtra || dailyDuel();
-    const duel = d ? duelCard(d, !!S.duelExtra) : `<div class="duel empty"><p class="dq">Log at least two ${S.type === 'all' ? 'titles of the same type' : noun(S.type, 2)} to unlock daily matchups.</p></div>`;
-    const rankRows = types.map(t => {
+    const duel = d ? duelCard(d, !!S.duelExtra) : `<div class="ring empty"><div class="ropes" aria-hidden="true"><i></i><i></i><i></i></div><p class="dq">No fight yet</p><p class="dhint">Log at least two ${S.type === 'all' ? 'titles of the same type' : noun(S.type, 2)} and the first bout gets booked.</p></div>`;
+    const ladders = types.map(t => {
       const l = rankList(t), pool = seenOfType(t), un = pool.filter(s => !l.some(x => x.key === s.key));
-      return `<div class="rstrip">
-        <div class="rsh"><span class="tb t-${t}">${TNAME[t]}</span><b>${l.length ? `${l.length} ranked` : 'Not ranked yet'}</b>${l.length ? `<button class="linkbtn" data-ranked="${t}">See all</button>` : ''}</div>
-        ${l.length ? `<button class="rtop" data-ranked="${t}" aria-label="See your ${TNAME[t]} ranking">${l.slice(0, 3).map((s, i) => `<span class="rpos r${i + 1}"><i>${i + 1}</i>${posterHtml(s)}<em>${esc(s.name)}</em></span>`).join('')}</button>` : `<p class="hnote" style="margin:6px 0 0">${pool.length ? 'Your daily picks will fill this in.' : `Log some ${noun(t, 2)} first.`}</p>`}
-        ${un.length ? `<button class="btn sm rmore" data-rankmore="${t}">${ICON.vs}Rank ${un.length} more now</button>` : ''}
+      return `<div class="ladder t-${t}">
+        <div class="lh"><span class="lt">${TICON[t]}${TNAME[t]}</span><span class="ln">${l.length ? `${l.length} ranked` : 'Empty'}</span>${l.length ? `<button class="linkbtn" data-ranked="${t}">Full ranking</button>` : ''}</div>
+        ${l.length ? `<div class="lrow" data-keep="lad-${t}">${l.slice(0, 10).map((s, i) => { reg.set(s.key, s); return `<button class="lpos${i < 3 ? ' m' + (i + 1) : ''} press" data-show="${esc(s.key)}" aria-label="${esc('#' + (i + 1) + ' ' + s.name)}"><span class="lnum">${i + 1}</span>${posterHtml(s)}</button>`; }).join('')}</div>`
+          : `<p class="lempty">${pool.length ? 'Win bouts or rank a few to start your ladder.' : `Log some ${noun(t, 2)} first.`}</p>`}
+        ${un.length ? `<button class="rmore" data-rankmore="${t}">${ICON.vs}<span>Rank ${un.length} more</span></button>` : ''}
       </div>`;
     }).join('');
     const tls = tierLists();
     const lists = (S.profile && S.profile.lists) || [];
-    const lcard = l => { const it = l.items.filter(Boolean); return `<button class="lgcard" data-list="${esc(l.id)}">
-      <span class="lcover">${[0, 1, 2, 3].map(i => it[i] ? miniImg(it[i]) : '<span class="mp"></span>').join('')}${l.ranked ? '<span class="lnum">#</span>' : ''}</span>
-      <b>${esc(l.name)}</b><small>${it.length} ${it.length === 1 ? 'title' : 'titles'}${l.desc ? ' · ' + esc(l.desc) : ''}</small></button>`; };
-    return `<section class="lsec">${shd(ICON.vs, 'Daily matchup', 'One pick a day, and your rankings build themselves')}${duel}${commCard()}</section>
-      <section class="lsec">${shd(ICON.crown, 'Your rankings', 'Ordered by every pick you have made')}${rankRows}</section>
-      <section class="lsec">${shd(ICON.layers, 'Tier lists', 'S through D, saved so you can come back to them', `<button class="btn sm blue" id="newTier">${ICON.plus}New</button>`)}
-        <div class="tgal">${tls.map(tierCard).join('')}<button class="tgcard add" id="newTier2"><span>${ICON.plus}</span><b>New tier list</b><small>TV, movies, anime or a mix</small></button></div></section>
-      <section class="lsec">${shd(ICON.listadd, 'Your lists', 'Comfort shows, best openings, anything you want', `<button class="btn sm blue" id="newList">${ICON.plus}New</button>`)}
-        <div class="lgrid">${lists.map(lcard).join('')}<button class="lgcard add" id="newList2"><span class="lcover">${ICON.plus}</span><b>New list</b><small>Mix shows, movies and anime</small></button></div></section><div style="height:12px"></div>`;
+    const coll = l => { const it = l.items.filter(Boolean); const h = hueOf(l.id + l.name);
+      return `<button class="coll press" data-list="${esc(l.id)}" style="--h:${h}">
+        <span class="fan">${[2, 1, 0].map(i => it[i] ? `<span class="fp f${i}">${miniImg(it[i])}</span>` : `<span class="fp f${i} e"></span>`).join('')}</span>
+        <span class="cinfo"><b>${esc(l.name)}</b><small>${it.length} ${it.length === 1 ? 'title' : 'titles'}${l.ranked ? ' · ranked' : ''}</small></span></button>`; };
+    return `<section class="lsec fight">${shd('Fight night', 'One bout a day. The winner climbs your rankings.')}${duel}${commCard()}</section>
+      <section class="lsec">${shd('Ladders', 'Your rankings, built from every pick')}${ladders}</section>
+      <section class="lsec">${shd('Tier boards', 'S to D, saved so you can come back', `<button class="addbtn" id="newTier" aria-label="New tier board">${ICON.plus}</button>`)}
+        <div class="tgal">${tls.map(tierCard).join('')}<button class="board add press" id="newTier2"><span class="plus">${ICON.plus}</span><b>New tier board</b><small>TV, movies, anime or a mix</small></button></div></section>
+      <section class="lsec">${shd('Collections', 'Comfort shows, best openings, anything', `<button class="addbtn" id="newList" aria-label="New collection">${ICON.plus}</button>`)}
+        <div class="colls">${lists.map(coll).join('')}<button class="coll add press" id="newList2"><span class="fan"><span class="fp f0 e">${ICON.plus}</span></span><span class="cinfo"><b>New collection</b><small>Mix shows, movies and anime</small></span></button></div></section><div style="height:18px"></div>`;
   }
   async function pickDuel(i) {
     const d = S.duelExtra || dailyDuel(); if (!d || d.pick) return;
     const win = d.pair[i], lose = d.pair[1 - i];
-    const el = document.querySelectorAll('.dpick')[i]; if (el) el.classList.add('won');
+    const fs = document.querySelectorAll('.ring .fighter'); if (fs[i]) { fs[i].classList.add('won'); if (fs[1 - i]) fs[1 - i].classList.add('ko'); fs.forEach(f => f.disabled = true); }
     let extra = {};
     if (!S.duelExtra) {
       const st = h2h(), yest = dayKey(new Date(Date.now() - 864e5));
@@ -1018,7 +1088,7 @@
     const { pos, n } = patch; delete patch.pos; delete patch.n;
     if (await saveProf(patch)) {
       if (S.duelExtra) S.duelExtra = { ...S.duelExtra, pick: win.key };
-      setTimeout(() => { const y = $('#main').scrollTop; renderMain(); $('#main').scrollTop = y; toast(`${win.name} is #${pos} of ${n}`); }, reduceMotion() ? 0 : 380);
+      setTimeout(() => { const y = $('#main').scrollTop; renderMain(); $('#main').scrollTop = y; toast(`${win.name} is #${pos} of ${n}`); }, reduceMotion() ? 0 : 900);
     }
   }
   function bonusDuel() {
@@ -1096,7 +1166,7 @@
 
   // head-to-head: binary search, so about 5 picks place something among 30
   function openCompare(first, queue = [], after) {
-    const L = openLayer('Rank it');
+    const L = openLayer('Rank it', { card: true });
     let show, t, list, lo, hi, mid, steps, est, busy = false;
     const start = s => {
       show = s; t = typeOf(s);
@@ -1172,29 +1242,37 @@
   }
 
   function openNewTier() {
-    const L = openLayer('New tier list');
+    const L = openLayer('New tier board');
     let type = S.type === 'all' ? 'tv' : S.type;
+    const opts = [['tv', 'TV', 'Shows you have logged'], ['movie', 'Movies', 'Films, from classics to new'], ['anime', 'Anime', 'Series and anime movies'], ['mix', 'Mix', 'Anything goes']];
+    const cnt = k => k === 'mix' ? seenOfType('tv').length + seenOfType('movie').length + seenOfType('anime').length : seenOfType(k).length;
     const draw = () => {
-      L.body.innerHTML = `<div class="f"><label for="tn">Name</label><input id="tn" type="text" maxlength="50" placeholder="Best shows of 2026, Studio Ghibli...">
-        <label>What goes in it</label><div class="tpick">${[['tv', 'TV'], ['movie', 'Movies'], ['anime', 'Anime'], ['mix', 'Mix']].map(([k, l]) => `<button class="k-${k}" data-tt="${k}" aria-pressed="${type === k}">${TICON[k] || TICON.all}<span>${l}</span></button>`).join('')}</div>
-        <div class="frow"><button class="btn blue" id="tmk">Create tier list</button></div></div>`;
+      L.body.innerHTML = `<div class="ntb">
+        <label class="ntl" for="tn">Name your board</label>
+        <input id="tn" class="bigin" type="text" maxlength="50" placeholder="Best shows of 2026" autocomplete="off">
+        <p class="ntl">What goes on it</p>
+        <div class="tkinds">${opts.map(([k, l, d]) => `<button class="tkind k-${k}" data-tt="${k}" aria-pressed="${type === k}"><span class="tki">${TICON[k] || TICON.all}</span><b>${l}</b><small>${d}</small><em>${cnt(k)} ready to place</em></button>`).join('')}</div>
+        <p class="ntl">Preview</p>
+        <div class="tprev" aria-hidden="true">${TIERS.map(k => `<div class="brow"><span class="bl t${k}">${k}</span><span class="bitems"></span></div>`).join('')}</div>
+        <div class="stick"><button class="btn blue wide" id="tmk">Create board</button></div></div>`;
     };
     draw();
     L.body.addEventListener('click', async e => {
       const b = e.target.closest('[data-tt]');
-      if (b) { const v = $('#tn', L.body).value; type = b.dataset.tt; draw(); $('#tn', L.body).value = v; return; }
+      if (b) { type = b.dataset.tt; L.body.querySelectorAll('[data-tt]').forEach(x => x.setAttribute('aria-pressed', x === b)); return; }
       if (e.target.closest('#tmk')) {
         const name = $('#tn', L.body).value.trim() || `My ${type === 'mix' ? 'mixed' : TLBL[type] === 'TV' ? 'TV' : TLBL[type].toLowerCase()} tiers`;
         const l = { id: 'tl' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name, type, tiers: { S: [], A: [], B: [], C: [], D: [] }, extra: [], created: new Date().toISOString() };
-        if (await saveTierLists([l, ...tierLists()])) { L.close(); renderMain(); setTimeout(() => openTierList(l.id), 240); }
+        if (await saveTierLists([l, ...tierLists()])) { renderMain(); openTierList(l.id, L); }
       }
     });
-    setTimeout(() => { const i = $('#tn', L.body); if (i) i.focus({ preventScroll: true }); }, 80);
+    setTimeout(() => { const i = $('#tn', L.body); if (i) i.focus({ preventScroll: true }); }, 300);
   }
-  function openTierList(id) {
+  function openTierList(id, into) {
     const get = () => tierLists().find(x => x.id === id);
     let l = get(); if (!l) return;
-    const L = openLayer(l.name);
+    const L = into || openLayer(l.name);
+    if (into) { const nb = L.body.cloneNode(false); L.body.replaceWith(nb); L.body = nb; nb.classList.add('swapin', 'inr'); L.panel.scrollTop = 0; }
     let sel = null, armed = false;
     const seenAll = () => l.type === 'mix' ? [...seenOfType('tv'), ...seenOfType('movie'), ...seenOfType('anime')] : seenOfType(l.type);
     const pool = () => { const placed = new Set(TIERS.flatMap(k => ((l.tiers || {})[k] || []).filter(Boolean).map(s => s.key))); const m = new Map(); for (const s of [...(l.extra || []), ...seenAll()]) if (s && !placed.has(s.key) && !m.has(s.key)) m.set(s.key, s); return [...m.values()]; };
@@ -1203,12 +1281,13 @@
       l = get(); if (!l) { L.close(); return; }
       $('.phead h3', L.el).textContent = l.name;
       const p = pool(), placed = tlCount(l);
-      L.body.innerHTML = `<div class="tlbar"><span class="tb t-${l.type === 'mix' ? 'tv' : l.type}">${l.type === 'mix' ? 'Mixed' : TLBL[l.type]}</span><span class="count" style="padding:0">${placed} placed</span><span class="lbtns"><button class="btn sm" id="tadd">${ICON.plus}Add title</button><button class="btn sm" id="tren">Rename</button></span></div>
+      L.body.innerHTML = `<input class="bigin tname" id="tnm" maxlength="50" value="${esc(l.name)}" aria-label="Board name">
+        <div class="tlbar"><span class="tb t-${l.type === 'mix' ? 'all' : l.type}">${l.type === 'mix' ? 'Mixed' : TLBL[l.type]}</span><span class="count" style="padding:0">${placed} placed</span><span class="lbtns"><button class="btn sm blue" id="tadd">${ICON.plus}Add title</button></span></div>
         <p class="hnote" style="margin:0 0 12px">Hold a poster and drag it into a row, or tap a poster and then tap a letter.</p>
         <div class="tiers big" data-noswipe>${TIERS.map(k => `<div class="tierrow"><button class="tl t${k}" data-tz="${k}" aria-label="Move to ${k}">${k}</button><div class="tz" data-zone="${k}">${((l.tiers || {})[k] || []).filter(Boolean).map(item).join('')}</div></div>`).join('')}</div>
         <div class="trayh"><h4 class="ftitle">Not placed yet</h4><span class="count" style="padding:0">${p.length}</span></div>
         <div class="tz tray" data-zone="pool" data-noswipe>${p.length ? p.map(item).join('') : `<p class="note tnote">${placed ? 'Everything is placed. Drag one back here to unplace it.' : 'Tap Add title, or log a few things first.'}</p>`}</div>
-        <div class="frow"><button class="btn danger" id="tdel">${armed ? 'Tap again to delete' : 'Delete tier list'}</button></div>`;
+        <div class="frow"><button class="btn danger" id="tdel">${armed ? 'Tap again to delete' : 'Delete board'}</button></div>`;
     };
     const persist = async () => {
       const by = new Map([...pool(), ...TIERS.flatMap(k => ((l.tiers || {})[k] || []).filter(Boolean))].map(s => [s.key, s]));
@@ -1230,27 +1309,29 @@
         if (l.type !== 'mix' && typeOf(sh) !== l.type) return toast(`This tier list is ${TLBL[l.type]} only`);
         await saveTierLists(tierLists().map(x => x.id === id ? { ...x, extra: [slim(sh), ...(x.extra || []).filter(y => y.key !== sh.key)] } : x)); draw(); toast(`${sh.name} is ready to place`);
       }, false, l.type === 'mix' ? 'all' : l.type);
-      if (e.target.closest('#tren')) {
-        const name = prompt('Tier list name', l.name); if (name && name.trim()) { await saveTierLists(tierLists().map(x => x.id === id ? { ...x, name: name.trim().slice(0, 50) } : x)); draw(); renderMain(); }
-        return;
-      }
+
       if (e.target.closest('#tdel')) {
         if (!armed) { armed = true; return draw(); }
         const all = tierLists(), idx = all.findIndex(x => x.id === id), old = all[idx];
         if (await saveTierLists(all.filter(x => x.id !== id))) {
           L.close(); renderMain();
-          toast('Tier list deleted', async () => { const cur = [...tierLists()]; cur.splice(idx, 0, old); await saveTierLists(cur); renderMain(); });
+          toast('Board deleted', async () => { const cur = [...tierLists()]; cur.splice(idx, 0, old); await saveTierLists(cur); renderMain(); });
         }
       }
     });
-    L.body.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('ti')) { e.preventDefault(); e.target.click(); } });
+    L.body.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('ti')) { e.preventDefault(); e.target.click(); } if (e.key === 'Enter' && e.target.id === 'tnm') e.target.blur(); });
+    L.body.addEventListener('change', async e => {
+      if (e.target.id !== 'tnm') return;
+      const name = e.target.value.trim().slice(0, 50); if (!name || name === l.name) { e.target.value = l.name; return; }
+      await saveTierLists(tierLists().map(x => x.id === id ? { ...x, name } : x)); $('.phead h3', L.el).textContent = name; renderMain(); toast('Renamed');
+    });
   }
 
   // ---------- custom lists ----------
   const getList = id => ((S.profile && S.profile.lists) || []).find(l => l.id === id);
   const updList = (id, fn) => saveProf({ lists: (S.profile.lists || []).map(x => x.id === id ? fn({ ...x, items: [...x.items] }) : x) });
   function openNewList(withShow, after) {
-    const L = openLayer('New list');
+    const L = openLayer('New list', { card: true });
     let ranked = false;
     L.body.innerHTML = `<div class="f"><label for="ln">Name</label><input id="ln" type="text" maxlength="60" placeholder="Comfort shows, Best anime openings...">
       <label for="ld">Description</label><textarea id="ld" style="min-height:84px" placeholder="Optional"></textarea>
@@ -1270,7 +1351,7 @@
     };
   }
   function openAddToList(show, after) {
-    const L = openLayer('Add to a list');
+    const L = openLayer('Add to a list', { card: true });
     const draw = () => {
       const lists = S.profile.lists || [];
       L.body.innerHTML = `${lists.length ? `<div class="atl">${lists.map(l => { const on = l.items.some(x => x && x.key === show.key); return `<button class="atlrow" data-tl="${esc(l.id)}" aria-pressed="${on}"><span class="ck">${on ? ICON.check : ''}</span><span class="rt"><b>${esc(l.name)}</b><small>${l.items.length} ${l.items.length === 1 ? 'title' : 'titles'}</small></span></button>`; }).join('')}</div>` : `<p class="note">No lists yet.</p>`}
@@ -1380,10 +1461,15 @@
 
   // ---------- sheets ----------
   const layers = [];
-  function openLayer(title) {
+  // every screen on top of the app: a full page that pushes in from the right (default),
+  // or a small centered card for quick actions. No slide-up sheets.
+  function openLayer(title, opt = {}) {
+    const card = !!opt.card;
     const el = document.createElement('div');
-    el.className = 'layer';
-    el.innerHTML = `<div class="panel" role="dialog" aria-modal="true"><div class="grab" aria-hidden="true"></div><div class="phead"><h3></h3><button class="x" aria-label="Close">${ICON.x}</button></div><div class="body"></div></div>`;
+    el.className = 'layer ' + (card ? 'card' : 'page');
+    el.innerHTML = card
+      ? `<div class="panel" role="dialog" aria-modal="true"><div class="phead"><h3></h3><button class="x" aria-label="Close">${ICON.x}</button></div><div class="body"></div></div>`
+      : `<div class="panel" role="dialog" aria-modal="true"><div class="phead"><button class="x back" aria-label="Back">${ICON.back}</button><h3></h3><span class="pslot"></span></div><div class="body"></div></div>`;
     $('h3', el).textContent = title || '';
     const panel = $('.panel', el);
     const prev = document.activeElement;
@@ -1392,48 +1478,37 @@
       if (closed) return; closed = true;
       if (L.onclose) try { L.onclose(); } catch (e) {}
       const i = layers.indexOf(L); if (i > -1) layers.splice(i, 1);
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) el.remove();
-      else if (swiped === true) { el.style.animation = 'fadeout 200ms var(--ease-out) forwards'; setTimeout(() => el.remove(), 200); }
-      else { el.classList.add('out'); setTimeout(() => el.remove(), 200); }
+      if (reduceMotion()) el.remove();
+      else if (swiped === true) { el.style.transition = 'opacity 220ms ease'; el.style.opacity = '0'; setTimeout(() => el.remove(), 230); }
+      else { el.classList.add('out'); setTimeout(() => el.remove(), card ? 160 : 260); }
       if (prev && prev.focus) try { prev.focus({ preventScroll: true }); } catch (e) {}
       syncHist();
     };
-    const L = { el, body: $('.body', el), close };
+    const L = { el, body: $('.body', el), close, panel };
     $('.x', el).onclick = () => close();
     el.addEventListener('click', e => { if (e.target === el) close(); });
-
-    // swipe down to close (from the handle/title anywhere, or from the content when it's scrolled to the top)
-    let y0 = null, dy = 0, t0 = 0, drag = false;
-    panel.addEventListener('touchstart', e => {
-      if (e.touches.length !== 1) return;
-      if (e.target.closest('.rate,[data-noswipe]')) return;
-      if (panel.scrollTop > 0 && !e.target.closest('.grab,.phead')) return;
-      y0 = e.touches[0].clientY; t0 = Date.now(); dy = 0; drag = false;
-    }, { passive: true });
-    panel.addEventListener('touchmove', e => {
-      if (y0 === null) return;
-      const d = e.touches[0].clientY - y0;
-      if (!drag) {
-        if (d > 8 && panel.scrollTop <= 0) { drag = true; panel.style.transition = 'none'; panel.style.animation = 'none'; }
-        else if (d < -4) { y0 = null; return; }
-      }
-      if (drag) {
-        e.preventDefault();
-        dy = Math.max(0, d);
-        panel.style.transform = `translateY(${dy}px)`;
-        el.style.backgroundColor = `rgba(5,8,12,${(.66 * (1 - Math.min(dy / 420, 1))).toFixed(3)})`;
-      }
-    }, { passive: false });
-    const end = () => {
-      if (y0 === null) return;
-      y0 = null; if (!drag) return; drag = false;
-      const v = dy / Math.max(1, Date.now() - t0);
-      if (dy > 110 || v > .6) { panel.style.transition = 'transform 200ms var(--ease-out)'; panel.style.transform = 'translateY(100%)'; close(true); }
-      else { panel.style.transition = 'transform 220ms var(--ease-out)'; panel.style.transform = ''; el.style.backgroundColor = ''; }
-    };
-    panel.addEventListener('touchend', end); panel.addEventListener('touchcancel', end);
-
+    // pages: drag from the left edge to go back, like iOS
+    if (!card) {
+      let x0 = null, y0 = 0, dx = 0, t0 = 0, drag = false;
+      panel.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1 || e.target.closest('[data-noswipe],.rate,input,textarea')) return;
+        const x = e.touches[0].clientX; if (x > 36) return;
+        x0 = x; y0 = e.touches[0].clientY; dx = 0; t0 = Date.now(); drag = false;
+      }, { passive: true });
+      panel.addEventListener('touchmove', e => {
+        if (x0 === null) return;
+        const d = e.touches[0].clientX - x0, dy = Math.abs(e.touches[0].clientY - y0);
+        if (!drag) { if (d > 10 && d > dy) { drag = true; panel.style.transition = 'none'; panel.style.animation = 'none'; } else if (dy > 12) { x0 = null; return; } }
+        if (drag) { e.preventDefault(); dx = Math.max(0, d); panel.style.transform = `translateX(${dx}px)`; el.style.setProperty('--dim', (1 - Math.min(dx / innerWidth, 1)).toFixed(3)); }
+      }, { passive: false });
+      const end = () => {
+        if (x0 === null) return; x0 = null; if (!drag) return; drag = false;
+        const v = dx / Math.max(1, Date.now() - t0);
+        if (dx > innerWidth * .33 || v > .55) { panel.style.transition = 'transform 220ms cubic-bezier(.32,.72,0,1)'; panel.style.transform = 'translateX(100%)'; close(true); }
+        else { panel.style.transition = 'transform 260ms cubic-bezier(.32,.72,0,1)'; panel.style.transform = ''; el.style.removeProperty('--dim'); }
+      };
+      panel.addEventListener('touchend', end); panel.addEventListener('touchcancel', end);
+    }
     document.body.appendChild(el); layers.push(L);
     syncHist();
     setTimeout(() => $('.x', el).focus({ preventScroll: true }), 30);
@@ -1653,7 +1728,7 @@
   }
   function fly(f, L) {
     const target = L.body.querySelector('.sp .poster'); if (!target) return;
-    const t = target.getBoundingClientRect(), endTop = t.top - 60;
+    const t = target.getBoundingClientRect(), endTop = t.top;
     const c = document.createElement('img'); c.className = 'flyer'; c.src = f.src; c.alt = '';
     Object.assign(c.style, { left: f.r.left + 'px', top: f.r.top + 'px', width: f.r.width + 'px', height: f.r.height + 'px' });
     document.body.appendChild(c); target.style.visibility = 'hidden';
@@ -1937,7 +2012,7 @@
 
   // ---------- quick rate (long-press a poster) ----------
   function openQuickRate(show) {
-    const L = openLayer('Quick rate');
+    const L = openLayer('Quick rate', { card: true });
     let rating = 0;
     L.body.innerHTML = `<div class="qr">${posterHtml(show)}<div><p style="margin:0 0 4px;color:var(--hi);font-weight:800;font-size:18px;line-height:1.25"></p><div id="qs"></div></div></div>
       <div class="frow"><button class="btn blue" id="qsave">Save rating</button><button class="btn" id="qfull">Full log</button></div>`;
@@ -2092,7 +2167,7 @@
 
   // ---------- one-time tips ----------
   function openTips() {
-    const L = openLayer('Quick tips');
+    const L = openLayer('Quick tips', { card: true });
     const tips = [[ICON.star, 'Hold any poster', 'to rate it fast without opening it.'], [ICON.plus || ICON.bookmark, 'Hold the blue +', 'for Quick log and Add to watchlist.'], [ICON.down, 'Swipe sheets down', 'or use your back button to close them.'], [ICON.redo, 'Pull down on Home', 'to refresh trending and airing shows.'], [ICON.vs, 'Head-to-head', 'ranking lives in Saved, Lists. Pick between two and your list builds itself.']];
     L.body.innerHTML = `<div class="tips">${tips.map(([ic, a, b]) => `<div class="tip"><span class="tic">${ic}</span><p><b>${a}</b> ${b}</p></div>`).join('')}</div>
       <div class="frow"><button class="btn blue" id="gotit">Got it</button></div>`;
@@ -2118,7 +2193,7 @@
     const ck = e.target.closest('[data-ptop],[data-prate],[data-pstats]');
     if (ck) {
       const k = ck.dataset.ptop ? 'top' : ck.dataset.prate ? 'rate' : 'stats', v = ck.dataset.ptop || ck.dataset.prate || ck.dataset.pstats;
-      if (S.pv[k] !== v) { S.pv[k] = v; store.set('pv-' + k, v); const y = $('#main').scrollTop; renderMain(); $('#main').scrollTop = y; }
+      if (S.pv[k] !== v) { S.pv[k] = v; store.set('pv-' + k, v); swapCard(ck, k); }
       return;
     }
     const vm = e.target.closest('[data-vm]'); if (vm) { const [k, v] = vm.dataset.vm.split(':'); S.vm[k] = v; store.set('vm-' + k, v); return renderMain(); }
