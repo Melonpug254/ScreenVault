@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10151d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ScreenVault">
+<title>ScreenVault</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%231b2634' stroke='%234cc2ff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%2310151d'/%3E%3Cpath d='M27 23.5 41 32 27 40.5z' fill='%234cc2ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app" hidden>
+  <header class="top" id="top"></header>
+  <main id="main"></main>
+  <nav class="bar" id="nav" aria-label="Main">
+    <div class="grp">
+      <span class="glow" id="glow" aria-hidden="true"></span>
+      <button data-go="home"><span class="ico"><svg class="o" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/></svg><svg class="s" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M3.1 9.7 11.4 3.4a1 1 0 0 1 1.2 0l8.3 6.3a1 1 0 0 1 .4.8V20a1.5 1.5 0 0 1-1.5 1.5H15v-6.2H9v6.2H4.2A1.5 1.5 0 0 1 2.7 20v-9.5a1 1 0 0 1 .4-.8z"/></svg></span>Home</button>
+      <button data-go="add" aria-label="Add. Press and hold for shortcuts"><span class="plus"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="lbl">Add</span></button>
+      <button data-go="saved"><span class="ico"><svg class="o" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5"/></svg><svg class="s" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.6"/><path d="M3.3 21.2c.8-4.8 4.3-7.4 8.7-7.4s7.9 2.6 8.7 7.4a.8.8 0 0 1-.8.9H4.1a.8.8 0 0 1-.8-.9z"/></svg></span>Saved</button>
+    </div>
+  </nav>
+</div>
+
+<div class="title" id="title" hidden>
+  <div class="wall" id="wall" aria-hidden="true"></div>
+  <div class="tcard">
+    <div class="tlogo" id="tlogo"></div>
+    <p class="tname">Screen<span>Vault</span></p>
+    <p class="ttag">Your personal entertainment collection.</p>
+    <form class="tform f" id="loginForm" novalidate>
+      <label for="em">Email</label>
+      <input id="em" type="email" autocomplete="email" required>
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" minlength="6" required>
+      <button class="btn blue wide" id="loginBtn" type="submit" style="margin-top:20px">Sign in</button>
+      <p class="err" id="loginErr" role="alert"></p>
+      <button class="link" id="modeBtn" type="button">New here? Create an account</button>
+    </form>
+  </div>
+</div>
+
+<input type="file" id="avatarFile" accept="image/*" hidden>
+
+<script src="app.js"></script>
+</body>
+</html>
